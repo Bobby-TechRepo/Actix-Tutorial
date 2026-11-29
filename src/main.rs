@@ -1,13 +1,11 @@
-use actix_web::{App, HttpServer, Responder, HttpResponse, get};
+mod handlers;
 
-#[get("/")]
-async fn hello() -> impl Responder {
-    HttpResponse::Ok().body("Hello, world!")
-}
+use actix_web::{App, HttpServer, web};
+use crate::handlers::generals::{ hello, hi};
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     HttpServer::new(|| {
-        App::new().service(hello)
+        App::new().service(hello).route("/hi", web::get().to(hi))
     }).bind("0.0.0.0:8080")?.run().await
 }
